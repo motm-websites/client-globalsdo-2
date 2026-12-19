@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- lpb-head:start — edit partials/head.html, not this block -->
+
+<!-- lpb-head:end -->
+
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GlobalSDO — International Sales Development Outsourcing</title>
@@ -947,6 +953,7 @@
     .reveal.in.stagger-6 { transition-delay: 0.40s; }
     .reveal.in.stagger-7 { transition-delay: 0.47s; }
   </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -984,7 +991,7 @@
       <div class="hero-grain" aria-hidden="true"></div>
       <div class="hero-content">
         <p class="hero-kicker">International Sales Development Outsourcing</p>
-        <h1 class="hero-heading">Your Outbound Sales Team,<br>Without the <em>Overhead</em></h1>
+        <h1 class="hero-heading">Your Outbound Sales Team,<br>Without the <em>Overhead</em> [SCRUM144-TEST-MARKER]</h1>
         <p class="hero-body">GlobalSDO works as your embedded growth execution partner. Not a consultant. Not an advisor. The team that actually runs your outbound sales motion every day, so you get consistent pipeline instead of another strategy deck.</p>
         <div class="hero-actions">
           <a href="#contact-form" class="btn-primary">
@@ -1396,74 +1403,6 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(el => ro.observe(el));
 
-    /* ── CONTACT FORM ───────────────────────────────────────────── */
-    const form = document.getElementById('lead-form');
-    const submitBtn = document.getElementById('form-submit-btn');
-    const submitLabel = document.getElementById('submit-label');
-    const submitSpinner = document.getElementById('submit-spinner');
-    const formMessage = document.getElementById('form-message');
-
-    function setSubmitting(loading) {
-      submitBtn.disabled = loading;
-      submitLabel.textContent = loading ? 'Sending…' : 'Book a Strategy Call';
-      submitSpinner.style.display = loading ? 'inline-block' : 'none';
-    }
-
-    function showMessage(type, text) {
-      formMessage.textContent = text;
-      formMessage.className = 'form-message ' + type;
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      formMessage.className = 'form-message';
-      formMessage.textContent = '';
-
-      const name = form.elements['name'].value.trim();
-      const email = form.elements['email'].value.trim();
-      const message = form.elements['message'].value.trim();
-
-      if (!name || !email || !message) {
-        showMessage('error', 'Please fill in your name, email, and message before submitting.');
-        return;
-      }
-
-      setSubmitting(true);
-
-      const payload = {
-        projectId: PROJECT_ID,
-        name,
-        email,
-        phone: form.elements['phone'].value.trim(),
-        company: form.elements['company'].value.trim(),
-        message
-      };
-
-      try {
-        const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          showMessage('success', 'Thank you. A member of the GlobalSDO team will be in touch shortly to schedule your strategy call.');
-          form.reset();
-        } else {
-          let errText = 'Something went wrong. Please try again or email us directly at hello@motm.tech.';
-          try {
-            const data = await res.json();
-            if (data && data.error) errText = data.error;
-          } catch (_) {}
-          showMessage('error', errText);
-        }
-      } catch (_) {
-        showMessage('error', 'We could not send your message right now. Please email us directly at hello@motm.tech.');
-      } finally {
-        setSubmitting(false);
-      }
-    });
-
     /* ── SMOOTH ANCHOR ──────────────────────────────────────────── */
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
@@ -1481,6 +1420,81 @@
     document.addEventListener('visibilitychange', () => {
       document.body.classList.toggle('paused', document.hidden);
     });
+  </script>
+
+  <script>
+    'use strict';
+    /* ── CONTACT FORM (isolated script block) ───────────────────── */
+    (function () {
+      const form = document.getElementById('lead-form');
+      const submitBtn = document.getElementById('form-submit-btn');
+      const submitLabel = document.getElementById('submit-label');
+      const submitSpinner = document.getElementById('submit-spinner');
+      const formMessage = document.getElementById('form-message');
+
+      if (!form || !submitBtn || !submitLabel || !submitSpinner || !formMessage) return;
+
+      function setSubmitting(loading) {
+        submitBtn.disabled = loading;
+        submitLabel.textContent = loading ? 'Sending…' : 'Book a Strategy Call';
+        submitSpinner.style.display = loading ? 'inline-block' : 'none';
+      }
+
+      function showMessage(type, text) {
+        formMessage.textContent = text;
+        formMessage.className = 'form-message ' + type;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formMessage.className = 'form-message';
+        formMessage.textContent = '';
+
+        const name = form.elements['name'].value.trim();
+        const email = form.elements['email'].value.trim();
+        const message = form.elements['message'].value.trim();
+
+        if (!name || !email || !message) {
+          showMessage('error', 'Please fill in your name, email, and message before submitting.');
+          return;
+        }
+
+        setSubmitting(true);
+
+        const payload = {
+          projectId: 'globalsdo-2',
+          name,
+          email,
+          phone: form.elements['phone'].value.trim(),
+          company: form.elements['company'].value.trim(),
+          message
+        };
+
+        try {
+          const res = await fetch('https://studio.forgegrowth.agency/api/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (res.ok) {
+            showMessage('success', 'Thank you. A member of the GlobalSDO team will be in touch shortly to schedule your strategy call.');
+            form.reset();
+          } else {
+            let errText = 'Something went wrong. Please try again or email us directly at hello@motm.tech.';
+            try {
+              const data = await res.json();
+              if (data && data.error) errText = data.error;
+            } catch (_) {}
+            showMessage('error', errText);
+          }
+        } catch (_) {
+          showMessage('error', 'We could not send your message right now. Please email us directly at hello@motm.tech.');
+        } finally {
+          setSubmitting(false);
+        }
+      });
+    }());
   </script>
 </body>
 </html>
